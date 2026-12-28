@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson Lantern — teach Wick, the curious lantern pupil</title>
+  <meta name="description" content="Teach Wick, a curious little lantern, something you know. Wick asks questions, tries the skill step by step, learns from your corrections and earns skill badges.">
+  <meta name="theme-color" content="#1f2a44">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f2a44'/%3E%3Cpath d='M12 6h8v3h-8z' fill='%23f2b544'/%3E%3Crect x='9' y='9' width='14' height='16' rx='4' fill='%23ffd98a'/%3E%3Ccircle cx='13.5' cy='16' r='1.6' fill='%231f2a44'/%3E%3Ccircle cx='18.5' cy='16' r='1.6' fill='%231f2a44'/%3E%3Cpath d='M13 20q3 2.5 6 0' stroke='%231f2a44' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3Crect x='11' y='25' width='10' height='2.5' rx='1' fill='%23f2b544'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Lesson Lantern home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="24" height="24"><path d="M12 5h8v3h-8z" fill="#c98a1b"/><rect x="9" y="8" width="14" height="17" rx="4" fill="#ffd98a"/><circle cx="13.5" cy="15.5" r="1.6" fill="#1f2a44"/><circle cx="18.5" cy="15.5" r="1.6" fill="#1f2a44"/><path d="M13 19.5q3 2.5 6 0" stroke="#1f2a44" stroke-width="1.4" fill="none" stroke-linecap="round"/><rect x="11" y="25" width="10" height="2.5" rx="1" fill="#c98a1b"/></svg></span>
+      <span class="brand-text"><b>Lesson Lantern</b><small>Teach Wick something you know</small></span>
+    </a>
+    <div class="top-actions">
+      <label class="model-pick">
+        <span>Model</span>
+        <select id="modelSelect" aria-label="Pollinations text model"></select>
+      </label>
+      <div class="connect-slot" id="connectSlot">
+        <polli-connect budget="1" expiry="1" models="text" permissions="usage"></polli-connect>
+        <a class="btn btn-primary" id="fallbackConnect" hidden href="#">Connect with Pollinations</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" role="alert" hidden>
+    <div class="banner-text">
+      <strong id="bannerTitle"></strong>
+      <span id="bannerMsg"></span>
+    </div>
+    <div class="banner-actions">
+      <button class="btn btn-small" id="bannerRetry" type="button">Retry</button>
+      <button class="btn btn-small btn-ghost" id="bannerDismiss" type="button" aria-label="Dismiss error">Dismiss</button>
+    </div>
+  </div>
+
+  <main class="room" id="room" aria-live="polite">
+    <!-- rendered by app.js -->
+  </main>
+
+  <footer class="foot">
+    <span>Wick's questions, tries and badges are written live by a Pollinations text model. Requests are paid from your own Pollinations balance; quest credit works. Please don't type real names or personal details.</span>
+    <a href="https://pollinations.ai/?ref=badge" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai" height="22"></a>
+  </footer>
+</body>
+</html>
