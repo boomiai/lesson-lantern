@@ -291,17 +291,41 @@
   function log(kind, text) { state.journal.push({ kind, text }); }
 
   // ---------- flow ----------
-  function chosenTopic() {
-    if (state.topicChoice === "custom") return state.customTopic.trim();
+  function presetName() {
     const t = TOPICS.find((x) => x.id === state.topicChoice);
-    return t ? t.topic : "";
+    return t ? t.name : "";
+  }
+
+  // Short title taken from the teacher's own lesson text, so a preset never
+  // labels the lesson with its example (e.g. "bowline" when the lesson is a square knot).
+  function titleFromLesson(lesson, fallback) {
+    let text = String(lesson || "").replace(/\s+/g, " ").trim();
+    if (!text) return fallback;
+    const sentence = text.split(/(?<=[.!?])\s+/)[0] || text;
+    let title = sentence.replace(/[.!?]+$/, "").trim();
+    const comma = title.indexOf(",");
+    if (comma >= 12 && comma <= 48) title = title.slice(0, comma).trim();
+    if (title.length > 64) {
+      const cut = title.slice(0, 64);
+      const at = cut.lastIndexOf(" ");
+      title = (at > 24 ? cut.slice(0, at) : cut).trim() + "…";
+    }
+    return title.length >= 3 ? title : fallback;
+  }
+
+  function chosenTopic(lesson) {
+    if (state.topicChoice === "custom") {
+      const custom = state.customTopic.trim();
+      if (custom) return custom;
+    }
+    return titleFromLesson(lesson, presetName() || "A lesson");
   }
 
   function startLesson() {
-    const topic = chosenTopic();
     const ta = $("#lessonInput");
     const lesson = (ta ? ta.value : state.lessonDraft).trim();
-    if (topic.length < 3) { showBanner("What are you teaching?", "Pick a topic or write your own.", null); return; }
+    const topic = chosenTopic(lesson);
+    if (state.topicChoice === "custom" && !state.customTopic.trim() && topic.length < 3) { showBanner("What are you teaching?", "Pick a topic or write your own.", null); return; }
     if (lesson.split(/\s+/).filter(Boolean).length < 5) { showBanner("The lesson is too short", "Explain it to Wick in at least a sentence or two.", null); return; }
     if (!requireConnection()) return;
     const keep = { topicChoice: state.topicChoice, customTopic: state.customTopic };
@@ -571,6 +595,13 @@
     setTimeout(checkWidget, 6000);
     $("#bannerRetry").addEventListener("click", () => { const fn = retryAction; hideBanner(); if (fn) fn(); });
     $("#bannerDismiss").addEventListener("click", hideBanner);
+
+    // Older saves stored the preset's example as the title (e.g. "how to tie a bowline knot").
+    const presetExamples = TOPICS.map((x) => x.topic);
+    if (state.lesson && presetExamples.includes(state.topic)) {
+      state.topic = titleFromLesson(state.lesson, presetName() || "A lesson");
+      save();
+    }
 
     // Recover a save that stopped mid-request.
     if (state.phase === "questions" && !state.questions.length) state.phase = "setup";
